@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PhotoImporter.App/PhotoImporter.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/PhotoImporter.AutoPlay/PhotoImporter.AutoPlay.csproj" />
+    <Project Path="src/PhotoImporter.Core/PhotoImporter.Core.csproj" />
+    <Project Path="src/PhotoImporter.Wpd/PhotoImporter.Wpd.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PhotoImporter.Core.Tests/PhotoImporter.Core.Tests.csproj" />
+  </Folder>
+</Solution>

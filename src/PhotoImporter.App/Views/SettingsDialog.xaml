@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="PhotoImporter.App.Views.SettingsDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Import settings"
+    CloseButtonText="Cancel"
+    DefaultButton="Primary"
+    PrimaryButtonClick="OnPrimaryButtonClick"
+    PrimaryButtonText="OK"
+    Style="{StaticResource DefaultContentDialogStyle}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MinWidth="440" Spacing="12">
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="PhotosFolderBox" Header="Import photos to" IsReadOnly="True" />
+                <Button Grid.Column="1" VerticalAlignment="Bottom" Click="OnBrowsePhotos" Content="Browse…" />
+            </Grid>
+
+            <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="VideosFolderBox" Header="Import videos to" IsReadOnly="True" />
+                <Button Grid.Column="1" VerticalAlignment="Bottom" Click="OnBrowseVideos" Content="Browse…" />
+            </Grid>
+
+            <ComboBox x:Name="FolderNameBox" HorizontalAlignment="Stretch" Header="Folder name" SelectionChanged="OnNamingChanged" />
+            <ComboBox x:Name="FileNameBox" HorizontalAlignment="Stretch" Header="File name" SelectionChanged="OnNamingChanged" />
+            <TextBlock x:Name="ExampleText" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+
+            <CheckBox x:Name="OnlyNewBox" Content="Import only new items (skip items imported before)" />
+            <CheckBox x:Name="EraseBox" Content="Erase from device after importing" />
+            <CheckBox x:Name="OpenFolderBox" Content="Open File Explorer after importing" />
+
+            <HyperlinkButton Padding="0" Content="Change default AutoPlay settings" NavigateUri="ms-settings:autoplay" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

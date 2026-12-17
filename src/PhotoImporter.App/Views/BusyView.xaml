@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="PhotoImporter.App.Views.BusyView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="16" MaxWidth="480">
+            <ProgressRing Width="48" Height="48" IsActive="True" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                Style="{StaticResource PageTitleStyle}"
+                Text="{x:Bind ViewModel.BusyTitle, Mode=OneWay}"
+                TextAlignment="Center" />
+            <TextBlock
+                HorizontalAlignment="Center"
+                Style="{StaticResource SecondaryTextStyle}"
+                Text="{x:Bind ViewModel.BusyDetail, Mode=OneWay}"
+                TextAlignment="Center" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" Style="{StaticResource FooterStyle}">
+            <Button HorizontalAlignment="Right" Click="{x:Bind ViewModel.Cancel}" Content="Cancel" Style="{StaticResource FooterButtonStyle}" />
+        </Grid>
+    </Grid>
+</UserControl>

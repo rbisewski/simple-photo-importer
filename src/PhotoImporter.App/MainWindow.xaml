@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="PhotoImporter.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Import Photos and Videos">
+    <!-- The Mica backdrop is applied in code: declared here, any failure to create it aborts loading the whole window. -->
+    <Grid x:Name="Root">
+        <ContentControl
+            x:Name="Host"
+            HorizontalContentAlignment="Stretch"
+            VerticalContentAlignment="Stretch"
+            IsTabStop="False" />
+    </Grid>
+</Window>

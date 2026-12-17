@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RootNamespace>PhotoImporter.App</RootNamespace>
+    <AssemblyName>PhotoImporter</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+
+    <!-- Unpackaged, fully self-contained: the installer is a plain setup.exe and needs no runtime prerequisites. -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+
+    <!-- Required for unpackaged apps too: it imports the MSIX build targets that copy the app's resource index
+         (PhotoImporter.pri, which holds the compiled XAML) into the publish output. Without it every page fails with
+         "Cannot locate resource from 'ms-appx:///….xaml'". WindowsPackageType=None still means no MSIX is produced. -->
+    <EnableMsixTooling>true</EnableMsixTooling>
+
+    <!-- Program.cs owns Main: the same exe is also the AutoPlay COM server ("-Embedding"). -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' != 'Debug'">
+    <PublishReadyToRun>true</PublishReadyToRun>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Pages in Views\ get flat resource paths (ms-appx:///FoundView.xaml). Platform-specific builds index embedded XAML
+         by file name only, so a folder in the URI would not resolve. https://github.com/microsoft/WindowsAppSDK/issues/6299 -->
+    <Page Update="Views\*.xaml" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PhotoImporter.Core\PhotoImporter.Core.csproj" />
+    <ProjectReference Include="..\PhotoImporter.Wpd\PhotoImporter.Wpd.csproj" />
+    <ProjectReference Include="..\PhotoImporter.AutoPlay\PhotoImporter.AutoPlay.csproj" />
+  </ItemGroup>
+
+</Project>
